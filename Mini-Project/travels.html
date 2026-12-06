@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<!-- Character encoding and responsive viewport settings -->
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Explore India – Travel and Tourism Website</title>
+
+		<!-- ================= INTERNAL CSS3 STYLESHEET ================= -->
+		<style>
+			/* =========================================================
+        EXPLORE INDIA - CSS3 STYLESHEET
+        Color Palette:
+        - Sky Blue (Primary): #0284c7 / #0ea5e9
+        - Light Sky Tint:     #e0f2fe
+        - Orange (Accent):    #f97316 / #ea580c
+        - White:              #ffffff
+        - Dark Text:          #1e293b
+       ========================================================= */
+
+			/* 1. BASIC RESET */
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			/* Smooth scrolling when clicking navigation links */
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				color: #1e293b;
+				background-color: #ffffff;
+				line-height: 1.6;
+			}
+
+			/* Reusable centered container */
+			.container {
+				width: 90%;
+				max-width: 1140px;
+				margin: 0 auto;
+			}
+
+			/* Reusable section spacing */
+			.section {
+				padding: 65px 0;
+			}
+
+			.bg-light {
+				background-color: #f0f9ff; /* Soft sky-blue tint */
+			}
+
+			.section-title {
+				text-align: center;
+				font-size: 2rem;
+				color: #0284c7;
+				margin-bottom: 10px;
+			}
+
+			.section-subtitle {
+				text-align: center;
+				color: #475569;
+				margin-bottom: 40px;
+				font-size: 1rem;
+			}
+
+			.align-left {
+				text-align: left;
+			}
+
+			/* 2. HEADER & NAVIGATION BAR */
+			.navbar {
+				background-color: #ffffff;
+				border-bottom: 2px solid #e0f2fe;
+				position: sticky; /* Keeps header visible at the top while scrolling */
+				top: 0;
+				z-index: 100;
+			}
+
+			.nav-container {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				flex-wrap: wrap;
+				padding: 15px 0;
+				gap: 15px;
+			}
+
+			.logo {
+				font-size: 1.6rem;
+				font-weight: bold;
+				text-decoration: none;
+				color: #0284c7;
+			}
+
+			.logo span {
+				color: #f97316; /* Orange highlight */
+			}
+
+			.nav-links {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px;
+			}
+
+			.nav-links a {
+				text-decoration: none;
+				color: #1e293b;
+				font-weight: 500;
+				padding: 6px 10px;
+				border-radius: 5px;
+				transition:
+					background-color 0.3s ease,
+					color 0.3s ease;
+			}
+
+			/* Hover effect for navigation links */
+			.nav-links a:hover {
+				background-color: #e0f2fe;
+				color: #0284c7;
+			}
+
+			/* 3. HERO SECTION */
+			.hero {
+				background-color: #0284c7; /* Fallback color if image does not load */
+				background-image:
+					linear-gradient(
+						rgba(2, 132, 199, 0.55),
+						rgba(15, 23, 42, 0.65)
+					),
+					url('images/hero.jpg');
+				background-size: cover;
+				background-position: center;
+				min-height: 80vh;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+				color: #ffffff;
+				padding: 40px 20px;
+			}
+
+			.hero-content {
+				max-width: 720px;
+			}
+
+			.hero-content h1 {
+				font-size: 2.8rem;
+				margin-bottom: 16px;
+				line-height: 1.2;
+			}
+
+			.hero-content p {
+				font-size: 1.15rem;
+				margin-bottom: 28px;
+				color: #f8fafc;
+			}
+
+			/* Buttons */
+			.btn-primary {
+				display: inline-block;
+				background-color: #f97316;
+				color: #ffffff;
+				text-decoration: none;
+				padding: 12px 28px;
+				border: none;
+				border-radius: 6px;
+				font-size: 1rem;
+				font-weight: 600;
+				cursor: pointer;
+				transition:
+					background-color 0.3s ease,
+					transform 0.2s ease;
+			}
+
+			.btn-primary:hover {
+				background-color: #ea580c;
+				transform: translateY(-2px);
+			}
+
+			.btn-secondary {
+				display: inline-block;
+				background-color: #0284c7;
+				color: #ffffff;
+				text-decoration: none;
+				padding: 10px 24px;
+				border-radius: 6px;
+				font-weight: 600;
+				margin-top: 15px;
+				transition: background-color 0.3s ease;
+			}
+
+			.btn-secondary:hover {
+				background-color: #0369a1;
+			}
+
+			/* 4. DESTINATION CARDS (FLEXBOX) */
+			.card-container {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 24px;
+				justify-content: center;
+			}
+
+			.card {
+				background-color: #ffffff;
+				border: 1px solid #e2e8f0;
+				border-radius: 10px;
+				overflow: hidden;
+				width: 340px;
+				box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+				transition:
+					transform 0.3s ease,
+					box-shadow 0.3s ease;
+			}
+
+			/* Lift card smoothly on hover */
+			.card:hover {
+				transform: translateY(-6px);
+				box-shadow: 0 10px 20px rgba(2, 132, 199, 0.15);
+			}
+
+			.card img {
+				width: 100%;
+				height: 210px;
+				object-fit: cover; /* Prevents image stretching */
+				display: block;
+			}
+
+			.card-body {
+				padding: 20px;
+			}
+
+			.tag {
+				display: inline-block;
+				background-color: #e0f2fe;
+				color: #0284c7;
+				font-size: 0.8rem;
+				font-weight: 600;
+				padding: 4px 10px;
+				border-radius: 20px;
+				margin-bottom: 10px;
+			}
+
+			.card-body h3 {
+				font-size: 1.35rem;
+				margin-bottom: 8px;
+				color: #0f172a;
+			}
+
+			.card-body p {
+				font-size: 0.95rem;
+				color: #475569;
+				margin-bottom: 15px;
+			}
+
+			.card-link {
+				text-decoration: none;
+				color: #f97316;
+				font-weight: 600;
+				transition: color 0.3s ease;
+			}
+
+			.card-link:hover {
+				color: #ea580c;
+				text-decoration: underline;
+			}
+
+			/* 5. TRAVEL CATEGORIES */
+			.category-container {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px;
+				justify-content: center;
+			}
+
+			.category-box {
+				background-color: #ffffff;
+				border-top: 4px solid #0284c7;
+				border-radius: 8px;
+				padding: 25px 20px;
+				width: 255px;
+				text-align: center;
+				box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+				transition:
+					transform 0.3s ease,
+					border-color 0.3s ease;
+			}
+
+			.category-box:hover {
+				transform: translateY(-5px);
+				border-top-color: #f97316;
+			}
+
+			.category-box .icon {
+				font-size: 2.2rem;
+				margin-bottom: 12px;
+			}
+
+			.category-box h3 {
+				font-size: 1.15rem;
+				margin-bottom: 8px;
+				color: #0f172a;
+			}
+
+			.category-box p {
+				font-size: 0.92rem;
+				color: #475569;
+			}
+
+			/* 6. ABOUT US SECTION */
+			.about-container {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 40px;
+			}
+
+			.about-image {
+				flex: 1 1 350px;
+			}
+
+			.about-image img {
+				width: 100%;
+				aspect-ratio: 4 / 3;
+				object-fit: cover;
+				object-position: center 70%;
+				border-radius: 10px;
+				box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+				display: block;
+			}
+
+			.about-text {
+				flex: 1 1 350px;
+			}
+
+			.about-text p {
+				margin-bottom: 14px;
+				color: #475569;
+			}
+
+			/* 7. WHY TRAVEL WITH US */
+			.features-container {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px;
+				justify-content: center;
+			}
+
+			.feature-box {
+				background-color: #ffffff;
+				border-left: 4px solid #f97316;
+				border-radius: 8px;
+				padding: 22px;
+				width: 255px;
+				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+				transition: transform 0.3s ease;
+			}
+
+			.feature-box:hover {
+				transform: translateY(-4px);
+			}
+
+			.feature-box h3 {
+				font-size: 1.1rem;
+				color: #0284c7;
+				margin-bottom: 8px;
+			}
+
+			.feature-box p {
+				font-size: 0.92rem;
+				color: #475569;
+			}
+
+			/* 8. CONTACT FORM */
+			.contact-form {
+				max-width: 600px;
+				margin: 0 auto;
+				background-color: #f0f9ff;
+				padding: 30px;
+				border-radius: 10px;
+				border: 1px solid #bae6fd;
+			}
+
+			.form-group {
+				margin-bottom: 18px;
+			}
+
+			.form-group label {
+				display: block;
+				font-weight: 600;
+				margin-bottom: 6px;
+				color: #0f172a;
+			}
+
+			.form-group input,
+			.form-group select,
+			.form-group textarea {
+				width: 100%;
+				padding: 11px 12px;
+				border: 1px solid #cbd5e1;
+				border-radius: 6px;
+				font-family: inherit;
+				font-size: 0.95rem;
+				background-color: #ffffff;
+			}
+
+			.form-group input:focus,
+			.form-group select:focus,
+			.form-group textarea:focus {
+				outline: none;
+				border-color: #0284c7;
+			}
+
+			/* 9. FOOTER */
+			.footer {
+				background-color: #0c4a6e; /* Deep sky blue */
+				color: #ffffff;
+				padding-top: 45px;
+			}
+
+			.footer-container {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 30px;
+				padding-bottom: 35px;
+			}
+
+			.footer-col {
+				flex: 1 1 220px;
+			}
+
+			.footer-col h3 {
+				font-size: 1.5rem;
+				margin-bottom: 10px;
+			}
+
+			.footer-col h3 span {
+				color: #f97316;
+			}
+
+			.footer-col h4 {
+				font-size: 1.1rem;
+				margin-bottom: 12px;
+				color: #7dd3fc;
+			}
+
+			.footer-col p {
+				font-size: 0.92rem;
+				color: #e0f2fe;
+				margin-bottom: 6px;
+			}
+
+			.footer-col ul {
+				list-style: none;
+			}
+
+			.footer-col ul li {
+				margin-bottom: 8px;
+			}
+
+			.footer-col ul a {
+				text-decoration: none;
+				color: #e0f2fe;
+				font-size: 0.92rem;
+				transition: color 0.3s ease;
+			}
+
+			.footer-col ul a:hover {
+				color: #f97316;
+			}
+
+			.footer-bottom {
+				background-color: #082f49;
+				text-align: center;
+				padding: 15px 10px;
+				font-size: 0.88rem;
+				color: #bae6fd;
+			}
+
+			/* 10. RESPONSIVE MEDIA QUERY FOR MOBILE & TABLETS */
+			@media (max-width: 768px) {
+				.nav-container {
+					justify-content: center;
+					text-align: center;
+				}
+
+				.nav-links {
+					justify-content: center;
+					gap: 10px;
+				}
+
+				.hero-content h1 {
+					font-size: 2rem;
+				}
+
+				.hero-content p {
+					font-size: 1rem;
+				}
+
+				.card,
+				.category-box,
+				.feature-box {
+					width: 100%;
+					max-width: 380px;
+				}
+
+				.align-left {
+					text-align: center;
+				}
+
+				.about-text {
+					text-align: center;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- ================= HEADER & NAVIGATION BAR ================= -->
+		<header class="navbar">
+			<div class="container nav-container">
+				<!-- Website Logo -->
+				<a href="#home" class="logo">Explore <span>India</span></a>
+
+				<!-- Navigation Links -->
+				<nav>
+					<ul class="nav-links">
+						<li><a href="#home">Home</a></li>
+						<li><a href="#destinations">Destinations</a></li>
+						<li><a href="#categories">Categories</a></li>
+						<li><a href="#about">About Us</a></li>
+						<li><a href="#why-us">Why Us</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<!-- ================= HERO SECTION ================= -->
+		<section id="home" class="hero">
+			<div class="hero-content">
+				<h1>Discover the Beauty of Incredible India</h1>
+				<p>
+					From snow-capped Himalayan peaks and royal desert forts to
+					golden beaches and tranquil backwaters, begin your
+					unforgettable journey across India.
+				</p>
+				<a href="#destinations" class="btn-primary"
+					>Explore Destinations</a
+				>
+			</div>
+		</section>
+
+		<!-- ================= MAIN CONTENT ================= -->
+		<main>
+			<!-- ================= DESTINATIONS SECTION ================= -->
+			<section id="destinations" class="section">
+				<div class="container">
+					<h2 class="section-title">Popular Destinations</h2>
+					<p class="section-subtitle">
+						Handpicked places showcasing India's heritage, nature,
+						and vibrant culture.
+					</p>
+
+					<!-- Flexbox container holding 6 destination cards -->
+					<div class="card-container">
+						<!-- Card 1: Taj Mahal -->
+						<article class="card">
+							<img
+								src="images/taj-mahal.jpg"
+								alt="Taj Mahal in Agra"
+							/>
+							<div class="card-body">
+								<span class="tag">Agra, Uttar Pradesh</span>
+								<h3>Taj Mahal</h3>
+								<p>
+									An iconic white marble monument and UNESCO
+									World Heritage Site celebrated worldwide as
+									a timeless symbol of love.
+								</p>
+								<a href="#contact" class="card-link"
+									>Plan a Visit →</a
+								>
+							</div>
+						</article>
+
+						<!-- Card 2: Goa -->
+						<article class="card">
+							<img src="images/goa.jpg" alt="Beaches of Goa" />
+							<div class="card-body">
+								<span class="tag">West Coast, India</span>
+								<h3>Goa</h3>
+								<p>
+									Famous for its sun-kissed beaches,
+									Portuguese architecture, vibrant seafood
+									cuisine, and relaxing coastal charm.
+								</p>
+								<a href="#contact" class="card-link"
+									>Plan a Visit →</a
+								>
+							</div>
+						</article>
+
+						<!-- Card 3: Kerala -->
+						<article class="card">
+							<img
+								src="images/kerala.jpg"
+								alt="Kerala Backwaters"
+							/>
+							<div class="card-body">
+								<span class="tag">South India</span>
+								<h3>Kerala</h3>
+								<p>
+									Known as "God's Own Country," featuring
+									peaceful houseboat rides through palm-lined
+									backwaters and misty tea hills.
+								</p>
+								<a href="#contact" class="card-link"
+									>Plan a Visit →</a
+								>
+							</div>
+						</article>
+
+						<!-- Card 4: Jaipur -->
+						<article class="card">
+							<img
+								src="images/jaipur.jpg"
+								alt="Hawa Mahal in Jaipur"
+							/>
+							<div class="card-body">
+								<span class="tag">Rajasthan</span>
+								<h3>Jaipur</h3>
+								<p>
+									The royal "Pink City" filled with grand
+									forts, colorful bazaars, historic palaces,
+									and traditional Rajasthani hospitality.
+								</p>
+								<a href="#contact" class="card-link"
+									>Plan a Visit →</a
+								>
+							</div>
+						</article>
+
+						<!-- Card 5: Manali -->
+						<article class="card">
+							<img
+								src="images/manali.jpg"
+								alt="Mountains of Manali"
+							/>
+							<div class="card-body">
+								<span class="tag">Himachal Pradesh</span>
+								<h3>Manali</h3>
+								<p>
+									A scenic Himalayan hill station ideal for
+									snow views, pine forests, river valleys, and
+									thrilling outdoor adventures.
+								</p>
+								<a href="#contact" class="card-link"
+									>Plan a Visit →</a
+								>
+							</div>
+						</article>
+
+						<!-- Card 6: Varanasi -->
+						<article class="card">
+							<img
+								src="images/varanasi.jpg"
+								alt="Ghats of Varanasi"
+							/>
+							<div class="card-body">
+								<span class="tag">Uttar Pradesh</span>
+								<h3>Varanasi</h3>
+								<p>
+									One of the world's oldest living cities,
+									renowned for its sacred Ganga ghats, evening
+									aarti rituals, and ancient temples.
+								</p>
+								<a href="#contact" class="card-link"
+									>Plan a Visit →</a
+								>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= TRAVEL CATEGORIES SECTION ================= -->
+			<section id="categories" class="section bg-light">
+				<div class="container">
+					<h2 class="section-title">Travel Categories</h2>
+					<p class="section-subtitle">
+						Choose the travel experience that matches your style.
+					</p>
+
+					<div class="category-container">
+						<div class="category-box">
+							<div class="icon">🏛️</div>
+							<h3>Heritage &amp; Culture</h3>
+							<p>
+								Explore royal palaces, ancient forts, and UNESCO
+								monuments.
+							</p>
+						</div>
+
+						<div class="category-box">
+							<div class="icon">🏖️</div>
+							<h3>Beaches &amp; Islands</h3>
+							<p>
+								Unwind on golden coastlines, calm waters, and
+								sunny shores.
+							</p>
+						</div>
+
+						<div class="category-box">
+							<div class="icon">🏔️</div>
+							<h3>Mountains &amp; Adventure</h3>
+							<p>
+								Experience Himalayan treks, hill stations, and
+								scenic valleys.
+							</p>
+						</div>
+
+						<div class="category-box">
+							<div class="icon">🛕</div>
+							<h3>Spiritual Journeys</h3>
+							<p>
+								Visit sacred rivers, historic temples, and
+								peaceful retreats.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= ABOUT US SECTION ================= -->
+			<section id="about" class="section">
+				<div class="container about-container">
+					<!-- Left side image -->
+					<div class="about-image">
+						<img
+							src="images/about.jpg"
+							alt="Scenic view of India"
+						/>
+					</div>
+
+					<!-- Right side text -->
+					<div class="about-text">
+						<h2 class="section-title align-left">
+							About Explore India
+						</h2>
+						<p>
+							<strong>Explore India</strong> is a student-built
+							travel and tourism information portal dedicated to
+							highlighting the diverse landscapes, rich history,
+							and cultural traditions of India.
+						</p>
+						<p>
+							Whether you are planning a peaceful family vacation,
+							a solo backpack adventure, or a cultural road trip,
+							our guide helps travelers discover must-visit
+							destinations across every corner of the country.
+						</p>
+						<a href="#contact" class="btn-secondary"
+							>Get in Touch</a
+						>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= WHY TRAVEL WITH US SECTION ================= -->
+			<section id="why-us" class="section bg-light">
+				<div class="container">
+					<h2 class="section-title">Why Travel With Us</h2>
+					<p class="section-subtitle">
+						Simple, trustworthy, and traveler-focused guidance for
+						every trip.
+					</p>
+
+					<div class="features-container">
+						<div class="feature-box">
+							<h3>Curated Destinations</h3>
+							<p>
+								Every location is selected for its beauty,
+								safety, and cultural value.
+							</p>
+						</div>
+
+						<div class="feature-box">
+							<h3>Budget-Friendly Ideas</h3>
+							<p>
+								Travel plans suitable for students, families,
+								and solo explorers.
+							</p>
+						</div>
+
+						<div class="feature-box">
+							<h3>Authentic Local Guides</h3>
+							<p>
+								Discover local food, festivals, and hidden gems
+								beyond tourist spots.
+							</p>
+						</div>
+
+						<div class="feature-box">
+							<h3>Reliable Travel Support</h3>
+							<p>
+								Clear itineraries and helpful contact support
+								before and during trips.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ================= CONTACT FORM SECTION ================= -->
+			<section id="contact" class="section">
+				<div class="container">
+					<h2 class="section-title">Contact Us</h2>
+					<p class="section-subtitle">
+						Have a question or want help planning your trip? Send us
+						a message below.
+					</p>
+
+					<!-- Basic HTML5 Form (no backend/JavaScript) -->
+					<form class="contact-form" action="#" method="post">
+						<div class="form-group">
+							<label for="name">Full Name</label>
+							<input
+								type="text"
+								id="name"
+								name="name"
+								placeholder="Enter your full name"
+								required
+							/>
+						</div>
+
+						<div class="form-group">
+							<label for="email">Email Address</label>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								placeholder="Enter your email address"
+								required
+							/>
+						</div>
+
+						<div class="form-group">
+							<label for="destination"
+								>Preferred Destination</label
+							>
+							<select id="destination" name="destination">
+								<option value="taj-mahal">
+									Taj Mahal, Agra
+								</option>
+								<option value="goa">Goa</option>
+								<option value="kerala">Kerala</option>
+								<option value="jaipur">Jaipur</option>
+								<option value="manali">Manali</option>
+								<option value="varanasi">Varanasi</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="message">Your Message</label>
+							<textarea
+								id="message"
+								name="message"
+								rows="5"
+								placeholder="Write your travel dates or questions here..."
+								required
+							></textarea>
+						</div>
+
+						<button type="submit" class="btn-primary">
+							Send Message
+						</button>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<!-- ================= FOOTER SECTION ================= -->
+		<footer class="footer">
+			<div class="container footer-container">
+				<div class="footer-col">
+					<h3>Explore <span>India</span></h3>
+					<p>
+						Your beginner-friendly guide to India's most
+						unforgettable destinations.
+					</p>
+				</div>
+
+				<div class="footer-col">
+					<h4>Quick Links</h4>
+					<ul>
+						<li><a href="#home">Home</a></li>
+						<li><a href="#destinations">Destinations</a></li>
+						<li><a href="#categories">Categories</a></li>
+						<li><a href="#about">About Us</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-col">
+					<h4>Contact Info</h4>
+					<p>Email: info@exploreindia.example.com</p>
+					<p>Phone: +91 98765 43210</p>
+					<p>Location: New Delhi, India</p>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<p>
+					&copy; 2026 Explore India – Travel and Tourism Website.
+					B.Tech 1st Year Web Development Mini Project.
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>
